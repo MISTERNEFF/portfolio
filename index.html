@@ -58,6 +58,55 @@
       margin-bottom: clamp(24px, 4vw, 40px);
     }
 
+    /* ── HIGHLIGHTS ─────────────────────────────────────── */
+    .hero-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f0f0f;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    #mute-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(25, 25, 25, 0.7);
+      border: 1px solid rgba(241, 241, 241, 0.2);
+      color: var(--light);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    #mute-btn:hover {
+      border-color: rgba(241, 241, 241, 0.5);
+      background: rgba(25, 25, 25, 0.9);
+    }
+
+    #mute-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      fill: var(--light);
+    }
+
     /* ── VIDEO GRID ──────────────────────────────────────── */
     .grid {
       display: grid;
@@ -138,6 +187,32 @@
     <h1>Matthew Stephen's Portfolio</h1>
   </header>
 
+  <!-- HIGHLIGHTS ─────────────────────────────────────────── -->
+  <section>
+    <p class="label">Highlights</p>
+    <div class="hero-wrap">
+      <video
+        id="hero"
+        class="hero-video"
+        muted
+        playsinline
+        preload="auto">
+        <source src="videos/hero-reel-1.mp4" type="video/mp4">
+      </video>
+      <button id="mute-btn" aria-label="Toggle sound">
+        <!-- muted icon -->
+        <svg id="icon-muted" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97V10.5l2.45 2.45c.03-.3.05-.61.05-.95zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zm-13.07-9L4.27 4.27 3 5.55l3 3V12c0 2.21 1.79 4 4 4h.18l1.82 1.82V19.5l-4-3.33H5v-4H3v4h2.18L9 19.08V22l4-3.33.08.07 6.51 6.51L21 23.73 5.93 3z"/>
+        </svg>
+        <!-- unmuted icon -->
+        <svg id="icon-sound" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <span id="mute-label">Sound</span>
+      </button>
+    </div>
+  </section>
+
   <!-- AI PORTFOLIO ───────────────────────────────────────── -->
   <section>
     <p class="label">AI Portfolio</p>
@@ -206,5 +281,35 @@
 
   <footer>© Matthew Stephen</footer>
 
+  <script>
+    const reels = [
+      'videos/hero-reel-1.mp4',
+      'videos/hero-reel-2.mp4',
+      'videos/hero-reel-3.mp4'
+    ];
+    let idx = 0;
+    const hero = document.getElementById('hero');
+
+    hero.addEventListener('ended', () => {
+      idx = (idx + 1) % reels.length;
+      hero.src = reels[idx];
+      hero.play();
+    });
+
+    hero.play().catch(() => {});
+
+    const muteBtn   = document.getElementById('mute-btn');
+    const iconMuted = document.getElementById('icon-muted');
+    const iconSound = document.getElementById('icon-sound');
+    const muteLabel = document.getElementById('mute-label');
+
+    muteBtn.addEventListener('click', () => {
+      hero.muted = !hero.muted;
+      const muted = hero.muted;
+      iconMuted.style.display = muted ? '' : 'none';
+      iconSound.style.display = muted ? 'none' : '';
+      muteLabel.textContent   = muted ? 'Sound' : 'Mute';
+    });
+  </script>
 </body>
 </html>
