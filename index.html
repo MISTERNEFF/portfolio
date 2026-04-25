@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matthew Stephen's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #191919;
+      --gray:   #A6A6A6;
+      --light:  #F1F1F1;
+      --rule:   #242424;
+      --pad:    clamp(24px, 5vw, 64px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--light);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      padding: clamp(40px, 6vw, 80px) var(--pad) clamp(32px, 5vw, 64px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--light);
+      line-height: 1.05;
+    }
+
+    /* ── SECTIONS ────────────────────────────────────────── */
+    section {
+      padding: clamp(40px, 6vw, 80px) var(--pad);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .label {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: clamp(24px, 4vw, 40px);
+    }
+
+    /* ── VIDEO GRID ──────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .cell {}
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f0f0f;
+      overflow: hidden;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .cell-title {
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--gray);
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    /* ── IMAGE CATEGORIES ────────────────────────────────── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(10px, 2vw, 16px);
+    }
+
+    .cat-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .cat-link:hover {
+      border-color: var(--gray);
+      color: var(--light);
+      background: #1f1f1f;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      padding: clamp(24px, 4vw, 48px) var(--pad);
+      color: #383838;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Matthew Stephen's Portfolio</h1>
+  </header>
+
+  <!-- AI PORTFOLIO ───────────────────────────────────────── -->
+  <section>
+    <p class="label">AI Portfolio</p>
+    <div class="grid">
+      <div class="cell">
+        <div class="video-wrap">
+          <iframe
+            src="https://drive.google.com/file/d/1LWt0ysVgbWJ6cqC0fhuE-pe2UnjFI0mY/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="cell-title">Mountain Dew Beer Blast — Advertisement</p>
+      </div>
+      <div class="cell">
+        <div class="video-wrap">
+          <iframe
+            src="https://drive.google.com/file/d/11rWE02kQL6AwSH6N2tig8616zoefo4gW/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="cell-title">The Middle — Music Video</p>
+      </div>
+      <div class="cell">
+        <div class="video-wrap">
+          <iframe
+            src="https://drive.google.com/file/d/1l9re2M-jly71GLMvZKeNbF5CYhek2ULS/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="cell-title">Superman — Alternate Ending</p>
+      </div>
+      <div class="cell">
+        <div class="video-wrap">
+          <iframe
+            src="https://drive.google.com/file/d/176athr4y7ro2_CXhSZQkprk6qQROmJ49/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="cell-title">Gives You Hell — Music Video</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISC AI IMAGERY ────────────────────────────────────── -->
+  <section>
+    <p class="label">Misc AI Imagery</p>
+    <div class="cat-grid">
+      <a class="cat-link" href="https://drive.google.com/drive/folders/1B_conTLzvum3pcgu2opuRhYxBC-2Sc0B" target="_blank" rel="noopener">
+        Mardi Gras
+      </a>
+      <a class="cat-link" href="https://drive.google.com/drive/folders/1kXFMtnQxkD3Iu_pxHrmgK3QMNi5bVIJg" target="_blank" rel="noopener">
+        Environment Art
+      </a>
+      <a class="cat-link" href="https://drive.google.com/drive/folders/1m_13cBG2j_OoKwd6DoDk9XqbQTmEFXrj" target="_blank" rel="noopener">
+        Horror Art
+      </a>
+      <a class="cat-link" href="https://drive.google.com/drive/folders/1jXyffSeEgBYpxSiBHE0u0C8rSNeuWv3s" target="_blank" rel="noopener">
+        AI Stickers
+      </a>
+    </div>
+  </section>
+
+  <footer>© Matthew Stephen</footer>
+
+</body>
+</html>
